@@ -11,19 +11,19 @@
 *{box-sizing:border-box}
 :root{--purple:#7900ef;--pink:#e56cf4;--gray:#e9e9e9;--camera:#d8d8d8;--blue:#9bbafa;--red:#ed171c;--yellow:#ffed00}
 html,body{margin:0;min-height:100%;background:var(--gray);color:#111;font-family:Arial,Helvetica,sans-serif}
-body{min-height:100vh;width:100%}
+body{min-height:100vh;width:100%;padding:0}
 button{font:inherit;color:#111}
 .bh-app{width:100%;max-width:none;min-height:100vh;margin:0;border:0;background:var(--gray);padding:18px clamp(20px,3vw,48px) 28px;overflow:hidden}
 .bh-header{height:92px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;margin-bottom:22px;width:100%}
 .bh-nav{display:flex;align-items:center;min-width:0}
 .bh-nav-right{justify-content:flex-end}
-.bh-tab{min-width:0;height:54px;border:2px solid transparent;border-radius:30px;background:transparent;padding:4px 10px;display:flex;align-items:center;justify-content:center;gap:9px;font-size:19px;font-weight:400;white-space:nowrap;color:#111}
+.bh-tab{min-width:0;height:54px;border:2px solid transparent;border-radius:30px;background:transparent;padding:4px 10px;display:flex;align-items:center;justify-content:center;gap:9px;font-family:Arial,Helvetica,sans-serif;font-size:19px;font-weight:400;line-height:1.1;white-space:nowrap;color:#111}
 .bh-tab.bh-active{border-color:var(--pink)}
 .bh-tab svg{width:42px;height:42px;stroke:var(--purple);stroke-width:2;fill:none;flex:none}
-.bh-title{font-family:"Bungee","Arial Black",sans-serif;font-size:clamp(36px,7vw,61px);font-weight:400;color:var(--purple);margin:0;text-align:center;white-space:nowrap;line-height:1}
+.bh-title{font-family:"Bungee","Arial Black",sans-serif;font-size:clamp(36px,7vw,61px);font-weight:400;letter-spacing:0;color:var(--purple);margin:0;text-align:center;white-space:nowrap;line-height:1}
 .bh-page{display:none}
 .bh-page.bh-visible{display:block}
-.bh-bee-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,280px);grid-template-rows:minmax(300px,35vh) 190px;gap:20px 42px;width:100%;margin:0 auto}
+.bh-bee-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,280px);grid-template-rows:minmax(300px,35vh) 190px;gap:20px 42px;max-width:none;width:100%;margin:0 auto;justify-content:stretch}
 .bh-camera{position:relative;background:var(--camera);border-radius:18px;overflow:hidden;min-width:0;min-height:0}
 .bh-camera img{width:100%;height:100%;display:block;object-fit:cover}
 .bh-live{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:7px 11px;border-radius:20px;background:rgba(15,15,15,.78);color:#fff;font-size:12px;font-weight:700;letter-spacing:1px;backdrop-filter:blur(5px)}
@@ -37,20 +37,23 @@ button{font:inherit;color:#111}
 .bh-simulate{margin-top:7px;border:2px solid #111;border-radius:24px;background:var(--yellow);padding:8px 15px;font-size:15px;display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap}
 .bh-simulate svg{width:18px;height:18px;stroke:#111;fill:none;stroke-width:2.5}
 .bh-reset{border:0;background:transparent;color:#aaa;font-size:11px;margin-top:5px;padding:2px}
-.bh-graph{grid-column:1/3;justify-self:center;width:min(700px,70%);height:190px;border:2px solid var(--purple);border-radius:17px;padding:18px 22px 10px}
-.bh-graph-title{font-size:22px}
-.bh-bars{height:112px;display:flex;align-items:end;justify-content:center;gap:14px;padding:8px}
-.bh-bars i{display:block;width:7px;background:var(--purple);border-radius:5px}
-.bh-bars i:nth-child(1){height:29px}
-.bh-bars i:nth-child(2){height:64px}
-.bh-bars i:nth-child(3){height:42px}
-.bh-periods{height:10px;display:flex;justify-content:center;gap:10px;margin-top:-2px}
-.bh-periods button{border:0;background:transparent;color:#888;font-size:8px;padding:0 3px;line-height:10px}
+.bh-graph{grid-column:1/3;justify-self:center;width:min(700px,70%);height:190px;border:2px solid var(--purple);border-radius:17px;padding:13px 22px 9px}
+.bh-graph-title{font-size:20px}
+.bh-bars{height:116px;display:flex;align-items:stretch;justify-content:center;gap:12px;padding:5px 8px 0}
+.bh-bar-item{flex:1;min-width:0;max-width:52px;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px}
+.bh-bar-value{font-size:10px;font-weight:700;color:#333;line-height:12px}
+.bh-bar-item i{display:block;width:min(18px,70%);min-height:3px;background:var(--purple);border-radius:5px 5px 2px 2px;transition:height .25s ease}
+.bh-bar-label{font-size:9px;color:#666;line-height:11px;white-space:nowrap}
+.bh-periods{height:13px;display:flex;justify-content:center;gap:14px;margin-top:0}
+.bh-periods button{border:0;background:transparent;color:#888;font-size:10px;padding:0 3px;line-height:13px}
 .bh-periods button.bh-selected{color:var(--purple);font-weight:bold}
 .bh-water-layout{display:grid;grid-template-columns:minmax(220px,28%) minmax(0,1fr);gap:48px;max-width:none;width:100%;margin:8px auto 0;padding:0 5%}
 .bh-tank-wrap{display:flex;align-items:center;justify-content:center}
-.bh-tank{width:min(210px,100%);height:min(48vh,440px);min-height:300px;border-radius:38px;overflow:hidden;display:flex;align-items:end}
-.bh-fill{height:48%;width:100%;background:var(--blue);border-radius:34px;transition:height .2s}
+.bh-tank{position:relative;width:min(210px,100%);height:min(48vh,440px);min-height:300px;border-radius:38px;overflow:hidden;display:block;background:rgba(155,186,250,.12)}
+.bh-tank img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1}
+.bh-fill{position:absolute;left:0;bottom:0;z-index:2;height:48%;width:100%;background:rgba(155,186,250,.58);border-radius:0 0 34px 34px;transition:height .35s ease;pointer-events:none}
+.bh-water-live{position:absolute;z-index:3;top:10px;left:10px;display:flex;align-items:center;gap:6px;padding:6px 9px;border-radius:18px;background:rgba(15,15,15,.78);color:#fff;font-size:10px;font-weight:700;letter-spacing:1px}
+.bh-water-live-time{position:absolute;z-index:3;right:9px;top:10px;padding:6px 8px;border-radius:15px;background:rgba(15,15,15,.68);color:#fff;font-size:10px;font-variant-numeric:tabular-nums}
 .bh-water-right{display:grid;grid-template-rows:minmax(170px,auto) minmax(185px,auto);gap:28px;min-width:0}
 .bh-water-box{border:2px solid var(--purple);border-radius:17px;padding:20px 26px;position:relative;min-width:0}
 .bh-water-heading{display:flex;align-items:center;gap:14px;font-size:20px}
@@ -171,15 +174,11 @@ Simulate Entry
 
 <div class="bh-graph">
 <div class="bh-graph-title">Bee visits graph:</div>
-<div class="bh-bars" id="bhBars">
-<i style="height:29px"></i>
-<i style="height:64px"></i>
-<i style="height:42px"></i>
-</div>
+<div class="bh-bars" id="bhBars"></div>
 <div class="bh-periods">
-<button class="bh-selected" data-period="day">Daily</button>
-<button data-period="month">Monthly</button>
-<button data-period="year">Yearly</button>
+<button class="bh-selected" data-period="daily">Daily</button>
+<button data-period="weekly">Weekly</button>
+<button data-period="monthly">Monthly</button>
 </div>
 </div>
 </div>
@@ -189,7 +188,10 @@ Simulate Entry
 <div class="bh-water-layout">
 <div class="bh-tank-wrap">
 <div class="bh-tank">
+<img src="water.png" alt="Water reservoir">
 <div class="bh-fill" id="bhFill"></div>
+<div class="bh-water-live"><span class="bh-live-dot"></span>LIVE</div>
+<div class="bh-water-live-time" id="bhWaterLiveTime">--:--:--</div>
 </div>
 </div>
 
@@ -216,9 +218,9 @@ Simulate Entry
 <span>Water level history</span>
 </div>
 <div class="bh-history-lines" id="bhHistory">
-<div><svg class="bh-low-icon" viewBox="0 0 24 24"><path d="M12 2 2 21h20zM12 8v6M12 18v1"/></svg><span>Low water detected - 12:30 pm</span></div>
-<div><svg class="bh-ok-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m6 12 4 4 8-9"/></svg><span>Water refilled - 9:15 pm</span></div>
-<div><svg class="bh-low-icon" viewBox="0 0 24 24"><path d="M12 2 2 21h20zM12 8v6M12 18v1"/></svg><span>Low water detected - 9:10 am</span></div>
+<div><svg class="bh-low-icon" viewBox="0 0 24 24"><path d="M12 2 2 21h20zM12 8v6M12 18v1"/></svg><span>Low water detected · Dec 27, 2026 · 12:30 pm</span></div>
+<div><svg class="bh-ok-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m6 12 4 4 8-9"/></svg><span>Water refilled · Dec 27, 2026 · 9:15 pm</span></div>
+<div><svg class="bh-low-icon" viewBox="0 0 24 24"><path d="M12 2 2 21h20zM12 8v6M12 18v1"/></svg><span>Low water detected · Dec 27, 2026 · 9:10 am</span></div>
 </div>
 </div>
 </div>
@@ -242,7 +244,10 @@ return new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}).toLow
 }
 
 function bhUpdateLiveTime(){
-bh$('#bhLiveTime').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'})
+const now=new Date();
+const stamp=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+bh$('#bhLiveTime').textContent=stamp;
+bh$('#bhWaterLiveTime').textContent=stamp;
 }
 
 bhUpdateLiveTime();
@@ -280,17 +285,18 @@ circle.setAttribute('r','10');
 
 const check=document.createElementNS('http://www.w3.org/2000/svg','path');
 check.setAttribute('d','m6 12 4 4 8-9');
-icon.append(circle,check)
+icon.append(circle,check);
 }else{
 const path=document.createElementNS('http://www.w3.org/2000/svg','path');
 path.setAttribute('d','M12 2 2 21h20zM12 8v6M12 18v1');
-icon.append(path)
+icon.append(path);
 }
 
 const text=document.createElement('span');
-text.textContent=label+' - '+bhClock();
+const date=new Date().toLocaleDateString([],{month:'short',day:'numeric',year:'numeric'});
+text.textContent=label+' · '+date+' · '+bhClock();
 row.append(icon,text);
-bh$('#bhHistory').prepend(row)
+bh$('#bhHistory').prepend(row);
 }
 
 bh$('#bhUp').addEventListener('click',()=>{
@@ -311,22 +317,44 @@ bhSetWater();
 bhAddHistory('Water level reset',true)
 });
 
+const bhGraphData={
+daily:{labels:['8a','10a','12p','2p','4p','6p'],values:[2,5,8,4,7,3]},
+weekly:{labels:['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],values:[8,12,6,15,10,18,12]},
+monthly:{labels:['Wk 1','Wk 2','Wk 3','Wk 4'],values:[42,56,38,67]}
+};
+
+function bhRenderGraph(period){
+const data=bhGraphData[period];
+const max=Math.max(...data.values,1);
+const bars=bh$('#bhBars');
+bars.innerHTML='';
+
+data.values.forEach((value,index)=>{
+const item=document.createElement('div');
+item.className='bh-bar-item';
+
+const number=document.createElement('span');
+number.className='bh-bar-value';
+number.textContent=value;
+
+const bar=document.createElement('i');
+bar.style.height=Math.max(5,(value/max)*68)+'px';
+
+const label=document.createElement('span');
+label.className='bh-bar-label';
+label.textContent=data.labels[index];
+
+item.append(number,bar,label);
+bars.append(item);
+});
+}
+
 document.querySelectorAll('[data-period]').forEach(button=>button.addEventListener('click',()=>{
 document.querySelectorAll('[data-period]').forEach(item=>item.classList.toggle('bh-selected',item===button));
-
-const heights=button.dataset.period==='day'?[29,64,42]:
-button.dataset.period==='month'?[42,23,67,50,78,37,58,31,71,48,61,34]:
-[35,47,29,58,42,72,54,31,66,49,78,60];
-
-bh$('#bhBars').innerHTML='';
-
-heights.forEach(height=>{
-const bar=document.createElement('i');
-bar.style.height=height+'px';
-bh$('#bhBars').append(bar)
-})
+bhRenderGraph(button.dataset.period);
 }));
 
+bhRenderGraph('daily');
 bhSetWater();
 </script>
 </body>
